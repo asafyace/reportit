@@ -79,7 +79,7 @@ $(document).ready(function () {
 $(document).ready(function(){
     //Close Toggle form
     $("#buttonC").click(function(){
-      location.replace("https://reportit.netlify.com/")
+      location.replace("index.html")
       });
     //send Toggle form
 

@@ -36,7 +36,7 @@
     
         $(function() {
             $('#reportForm').ajaxForm({
-                url: "https://report-it.herokuapp.com/reports/create",
+                url: "", // was a server that is gone
                 dataType: 'json',
                 crossDomain: true,
                 succes: function (resp) {
@@ -48,7 +48,7 @@
                     return false;
                 },
                 beforeSubmit: function(arr, $form, opts) {
-                    console.log(opts);
+                    return false; // 2026: nothing leaves this page any more
                     opts['headers'] = {
                         "Access-Control-Allow-Origin": '*',
                         "Access-Control-Allow-Credentials": true,
@@ -75,7 +75,7 @@
                     <a class="nav-link " href="index.html"><i class="fa fa-home fa-3x">&nbsp;&nbsp;Home</i></a>
                 </li>
                 <li class="nav-item ">
-                    <a class="nav-link " href="mailto:contact@reportit.com"><i class="fa fa-envelope fa-3x">&nbsp;&nbsp;Contact</i></a>
+                    <a class="nav-link " href="#"><i class="fa fa-envelope fa-3x">&nbsp;&nbsp;Contact</i></a>
                 </li>
                 <li class="nav-item ">
                     <a class="nav-link" href="Includes/FAQ.htm"><i class="fa fa-question fa-3x">&nbsp;&nbsp;&nbsp;&nbsp;FAQ</i></a>
@@ -176,7 +176,7 @@
     <footer>
         <div class="row ncolor">
             <div class="col-md-12">
-                <a href="tel:03-6013601"><i class="fa fa-phone fa-4x" aria-hidden="true"></i></a>
+                <a href="#"><i class="fa fa-phone fa-4x" aria-hidden="true"></i></a>
                 <button class="info" onclick="myFunction()"><img src="Images/info 2.png" height="50px"
                         width="50px"></button>
             </div>
