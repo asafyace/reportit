@@ -1,5 +1,7 @@
 # ReportIt
 
+[![tests](https://github.com/asafyace/reportit/actions/workflows/test.yml/badge.svg)](https://github.com/asafyace/reportit/actions/workflows/test.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![node 22+](https://img.shields.io/badge/node-22%2B-339933)
+
 Batel and I wrote the first version as a student project in 2019. In December 2026 it was built again, and the first page is kept in [2019](2019) so you can compare them.
 
 Report a street hazard on a map, and find out if somebody already did.
