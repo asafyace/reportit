@@ -1,22 +1,17 @@
 {
   "name": "reportit",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Report a street hazard on a map, and find out if somebody already did",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node serve.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "e2e": "playwright test"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/asafyace/Reportit.git"
-  },
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/asafyace/Reportit/issues"
-  },
-  "homepage": "https://github.com/asafyace/Reportit#readme",
-  "dependencies": {
-    "env-cmd": "^8.0.2"
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
   }
 }
