@@ -23,7 +23,7 @@ test.afterEach(async ({ page }) => expect(page.outside).toEqual([]));
 
 async function report(page, kind, text) {
   await page.getByRole('button', { name: 'Report a hazard' }).click();
-  await page.getByText(kind, { exact: true }).click();
+  await page.getByRole('radio', { name: kind }).check();
   if (text) await page.getByLabel(/Anything that helps/).fill(text);
   await page.getByRole('button', { name: 'Save report' }).click();
 }
@@ -42,7 +42,7 @@ test('the form says what is missing and puts you there', async ({ page }) => {
   await page.getByRole('button', { name: 'Save report' }).click();
   await expect(page.getByText('Choose what is wrong.')).toBeVisible();
   await expect(page.locator('input[value=pothole]')).toBeFocused();
-  await page.getByText('Something else', { exact: true }).click();
+  await page.getByRole('radio', { name: 'Something else' }).check();
   await page.getByRole('button', { name: 'Save report' }).click();
   await expect(page.getByLabel(/Anything that helps/)).toBeFocused();
 });
@@ -80,7 +80,7 @@ test('a photo is made smaller and loses what was hidden in it', async ({ page })
   const segment = Buffer.concat([Buffer.from([0xff, 0xe1, 0, secret.length + 2]), secret]);
   const withPlace = Buffer.concat([plain.subarray(0, 2), segment, plain.subarray(2)]);
   await page.getByRole('button', { name: 'Report a hazard' }).click();
-  await page.getByText('Pothole', { exact: true }).click();
+  await page.getByRole('radio', { name: 'Pothole' }).check();
   await page.locator('#photo').setInputFiles({ name: 'street.jpg', mimeType: 'image/jpeg', buffer: withPlace });
   await expect(page.getByAltText('Your photo')).toBeVisible();
   await page.getByRole('button', { name: 'Save report' }).click();
