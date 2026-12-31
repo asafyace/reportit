@@ -1,23 +1,23 @@
 # ReportIt
 
+Batel and I wrote the first version as a student project in 2019. In December 2026 it was built again, and the first page is kept in [2019](2019) so you can compare them.
+
 Report a street hazard on a map, and find out if somebody already did.
+
+It is a small before and after of one page: no account, no server, photos stripped of their location, and tests where there were none.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/desktop_dark_list.jpg"><img src="docs/desktop_light_list.jpg" alt="A list of five reports next to a city map. The pothole on top was seen four times and is selected on the map." width="100%"></picture>
 
-A student project from 2019, built again in December 2026. The first page is still here, in [2019](2019), so you can compare them.
+## ✨ Technologies
 
-## Try it
+- `JavaScript`
+- `HTML and CSS`
+- `Leaflet`
+- `OpenStreetMap`
+- `Node.js`
+- `Playwright`
 
-You need Node 22 or newer, and nothing to install:
-
-```bash
-git clone https://github.com/asafyace/reportit && cd reportit
-npm start
-```
-
-Open http://localhost:8080 and press **Show me some examples**.
-
-## What it does
+## 🚀 Features
 
 - **Asks before it doubles.** A second pothole within 30 metres of an open one brings up a question. If it's the same one, the first report counts one more person and moves up the list.
 - **Cleans the photo.** A phone writes the place and its model into every picture. ReportIt draws the picture again, smaller, so only the pixels stay.
@@ -26,7 +26,7 @@ Open http://localhost:8080 and press **Show me some examples**.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/phone_dark_form.jpg"><img src="docs/phone_light_form.jpg" alt="The form on a phone: six kinds of hazard, the place under the pin, a note and a photo" width="320"></picture>
 
-## 2019 and now
+## 📍 The Process
 
 <img src="docs/2019_desktop.jpg" alt="The page from 2019: a blue banner with a logo, and an empty map with an error under it" width="100%">
 
@@ -40,6 +40,19 @@ This is what the first version shows today. What was wrong with it, read again s
 | You had to give your name, your mail address and a photo | Only what is broken and where |
 | The questions page promised an AI that recognises the hazard. No such code is in this repository | It says only what it does |
 | No tests | 21 for the logic, 11 in a browser on a desktop and a phone |
+
+Batel and I wrote the first version in the spring of 2019, and both our names are in the history. In December 2026 I asked Claude to build it again, and it wrote the new code, the tests and this text. The old page is unchanged, except that its form and links no longer lead to places that aren't ours any more.
+
+## 🚦 Running the Project
+
+You need Node 22 or newer, and nothing to install:
+
+```bash
+git clone https://github.com/asafyace/reportit && cd reportit
+npm start
+```
+
+Open http://localhost:8080 and press **Show me some examples**.
 
 ## How it works
 
@@ -69,9 +82,5 @@ The browser tests fail when the page contacts any address except the map's, and 
 - The map pictures come from OpenStreetMap's public server, which is fine for trying it and not for a busy site.
 - "Within 30 metres" is a guess. Nobody measured it on real streets.
 - Not tested in Firefox or Safari.
-
-## Who made it
-
-Batel and I wrote the first version in the spring of 2019, and both our names are in the history. In December 2026 I asked Claude to build it again, and it wrote the new code, the tests and this text. The old page is unchanged, except that its form and links no longer lead to places that aren't ours any more.
 
 New code: [MIT](LICENSE). Leaflet: [BSD 2-Clause](vendor/leaflet/LICENSE). Map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
