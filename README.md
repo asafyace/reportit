@@ -30,14 +30,14 @@ Open http://localhost:8080 and press **Show me some examples**.
 
 <img src="docs/2019_desktop.jpg" alt="The page from 2019: a blue banner with a logo, and an empty map with an error under it" width="100%">
 
-This is what the first version shows today. Reading it again after seven years was the best part:
+This is what the first version shows today. What was wrong with it, read again seven years later:
 
 | 2019 | Now |
 |---|---|
 | The map needed a key, which was in the code and stopped working | OpenStreetMap, no key |
 | Refuse to share your location and the map opened in Australia, the place in the example it was copied from | It stays where you are looking, and tells you to drag the pin |
 | `succes:` instead of `success:`, so a sent report never got an answer | Every action says what happened |
-| Name, phone and mail were required | None of them is asked |
+| You had to give your name, your mail address and a photo | Only what is broken and where |
 | The questions page promised an AI that recognises the hazard. No such code is in this repository | It says only what it does |
 | No tests | 21 for the logic, 11 in a browser on a desktop and a phone |
 
@@ -72,6 +72,6 @@ The browser tests fail when the page contacts any address except the map's, and 
 
 ## Who made it
 
-Batel and I wrote the first version in the spring of 2019, and both our names are in the history. In December 2026 I asked Claude to build it again, and it wrote the new code, the tests and this text. The old page is unchanged except that its form, mail link and phone link no longer lead anywhere.
+Batel and I wrote the first version in the spring of 2019, and both our names are in the history. In December 2026 I asked Claude to build it again, and it wrote the new code, the tests and this text. The old page is unchanged, except that its form and links no longer lead to places that aren't ours any more.
 
 New code: [MIT](LICENSE). Leaflet: [BSD 2-Clause](vendor/leaflet/LICENSE). Map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
