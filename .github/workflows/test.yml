@@ -25,10 +25,5 @@ jobs:
         run: npx playwright test pictures
         env:
           PICTURES: 1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: shots
-          path: |
-            shots
-            test-results
+      - name: Show the pictures
+        run: for f in shots/*.jpg; do echo "PICTURE $f"; base64 -w 4000 "$f"; done; echo PICTURES END

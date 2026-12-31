@@ -11,17 +11,17 @@ for (const scheme of ['light', 'dark']) {
     await page.locator('.head').first().click();
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1500);
-    await page.screenshot({ path: `shots/${info.project.name}_${scheme}_list.png` });
+    await page.screenshot({ path: `shots/${info.project.name}_${scheme}_list.jpg`, quality: 82, type: 'jpeg' });
     await page.getByRole('button', { name: 'Report a hazard' }).click();
-    await page.getByText('Pothole', { exact: true }).click();
+    await page.getByRole('radio', { name: 'Pothole' }).check();
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1000);
-    await page.screenshot({ path: `shots/${info.project.name}_${scheme}_form.png`, fullPage: info.project.name === 'phone' });
+    await page.screenshot({ path: `shots/${info.project.name}_${scheme}_form.jpg`, quality: 82, type: 'jpeg', fullPage: info.project.name === 'phone' });
   });
 }
 
 test('the page from 2019', async ({ page }) => {
   await page.goto('/2019/index.html');
   await page.waitForTimeout(3000);
-  await page.screenshot({ path: `shots/2019_${test.info().project.name}.png` });
+  await page.screenshot({ path: `shots/2019_${test.info().project.name}.jpg`, quality: 82, type: 'jpeg' });
 });
